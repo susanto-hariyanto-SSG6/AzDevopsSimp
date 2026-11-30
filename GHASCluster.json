@@ -237,7 +237,10 @@
         },
         {
           "name": "SSG6-C3-Dacum_2.0",
-          "repos": "SSG6-C3-Dacum_2.0"
+          "repos": [
+            "SSG6-C3-Dacum_2.0",
+            "SSG6-C3-Dacum_2.0_BE"
+          ]
         },
         {
           "name": "SSG6-C3-AI_Learning_Personalization",
