@@ -326,3 +326,14 @@ describe('updateCacheWithAttribution', () => {
     expect(after.data.payload.value[0].attribution).toEqual({ name: 'Dev2', date: '2024-06-09T00:00:00Z' });
   });
 });
+
+describe('fetchPipelineDelta', () => {
+  test('returns repo with the casing passed in repoNames', async () => {
+    await api.setLastFullLoad(Date.now() - 60000);
+    baseFetch.mockResolvedValue({
+      value: [{ definition: { name: 'SSG1-C3-Sisfo-CE-Front-End' }, finishTime: new Date().toISOString() }],
+    });
+    const changed = await api.fetchPipelineDelta('org', 'proj', 'pat', ['SSG1-C3-Sisfo-CE-Front-End', 'Other']);
+    expect(changed.map(c => c.repo)).toEqual(['SSG1-C3-Sisfo-CE-Front-End']);
+  });
+});

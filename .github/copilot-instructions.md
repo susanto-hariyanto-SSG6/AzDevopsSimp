@@ -65,7 +65,7 @@ Three new public functions enable "smart refresh" on `GHASDashboard`:
 |---|---|---|
 | `setLastFullLoad(ts)` | `(number) → void` | Stores epoch ms under IDB key `ghas:meta:lastFullLoad` |
 | `getLastFullLoad()` | `() → number\|null` | Returns stored epoch ms, or `null` |
-| `fetchPipelineDelta(org, project, pat, repoNames)` | `(...) → [{repo, definitionName, buildNumber, result, finishTime}]` | Calls `/_apis/build/builds?minTime=<lastFullLoad>` (live, no IDB cache), paginates 500/page, returns only repos that match `repoNames` after sanitise |
+| `fetchPipelineDelta(org, project, pat, repoNames)` | `(...) → [{repo, definitionName, buildNumber, result, finishTime}]` | Calls `/_apis/build/builds?minTime=<lastFullLoad>` (live, no IDB cache), paginates 500/page, returns only repos that match `repoNames` after sanitise (case-insensitive); `repo` keeps the casing passed in `repoNames`, because `liveData` and cache keys are case-sensitive |
 
 **Key detail:** `fetchPipelineDelta` uses `baseJson` (the raw pre-wrap fetch), so pipeline API calls are never cached in IDB.  
 **Pipeline project constant:** `GHAS_PIPELINE_PROJECT = 'Github_Advanced_Security_Research'` in `GHASDashboard.html`.

@@ -55,6 +55,14 @@
         {
           "name": "SSG6-C1-Development_Aplikasi_Web_Honor_20220530",
           "repos": "SSG6-C1-Development_Aplikasi_Web_Honor_20220530"
+        },
+        {
+          "name": "SSG6-C1-ExtraMoodle-API",
+          "repos": "SSG6-C1-ExtraMoodle-API"
+        },
+        {
+          "name": "SSG1-C3-RegistrasiPraKerja",
+          "repos": "SSG1-C3-RegistrasiPraKerja"
         }
       ]
     },
@@ -81,7 +89,10 @@
         },
         {
           "name": "SSG1-C3-RoomReservationUniv",
-          "repos": "SSG1-C3-RoomReservationUniv"
+          "repos": [
+            "SSG1-C3-RoomReservationUniv",
+            "SSG1-C3-RoomReservationUniv-API"
+          ]
         },
         {
           "name": "SSG1-C3-WebCopyCenter",
@@ -108,6 +119,7 @@
             "SSG3-C2-VBLReservation",
             "SSG5-C1-KMI-API",
             "SSG6-C2-CMSVideoProduction",
+            "SSG5-C1-KMIDataHub",
             "SSG5-C1-KMIDataHub-API",
             "SSG5-C1-Integration-BeelajarToDAMS",
             "SSG6-C2-Integration-HubGreatNusatoDAMS",
@@ -115,10 +127,6 @@
             "SSG6-C2-CMSVideoProduction-API",
             "SSG3-C2-KMIAPI"
           ]
-        },
-        {
-          "name": "SSG5-C1-API-RoomReservationSerpong",
-          "repos": "SSG5-C1-API-RoomReservationSerpong"
         },
         {
           "name": "SSG5-C1-BSQWebAPI",
@@ -201,7 +209,11 @@
         },
         {
           "name": "SSG6-C2-WorkplaceManagement",
-          "repos": "SSG6-C2-WorkplaceManagement"
+          "repos": [
+            "SSG6-C2-WorkplaceManagement",
+            "SSG6-C2-Workplace Management-API",
+            "SSG6-C2-WorkplaceManagement-Scheduler"
+          ]
         }
       ]
     },
@@ -281,6 +293,7 @@
         {
           "name": "SSG1-C3-Dashboard-Rectorate",
           "repos": [
+            "SSG1-C3-Dashboard-Rectorate",
             "SSG1-C3-Dashboard-Rectorate-API",
             "SSG6-C3-AgentEmailReminder",
             "SSG6-C3-WorkdayScheduler"

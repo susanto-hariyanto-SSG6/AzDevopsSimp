@@ -332,7 +332,7 @@
     if (!lastLoad) return [];
 
     const sanFn = n => String(n).replace(/[\s_@#$%^&*!]/g, '-').toLowerCase();
-    const repoSet = new Set(repoNames.map(sanFn));
+    const repoByKey = new Map(repoNames.map(n => [sanFn(n), n]));
     const since = new Date(lastLoad).toISOString();
     const allBuilds = [];
     let skip = 0;
@@ -353,12 +353,12 @@
     for (const build of allBuilds) {
       const defName = String(build?.definition?.name ?? '');
       const key = sanFn(defName);
-      if (!repoSet.has(key)) continue;
+      if (!repoByKey.has(key)) continue;
       const prev = byRepo.get(key);
       const bTime = new Date(build.finishTime || 0);
       if (!prev || bTime > new Date(prev.finishTime || 0)) {
         byRepo.set(key, {
-          repo: key,
+          repo: repoByKey.get(key),
           definitionName: defName,
           buildNumber: String(build.buildNumber ?? ''),
           result: String(build.result ?? ''),
