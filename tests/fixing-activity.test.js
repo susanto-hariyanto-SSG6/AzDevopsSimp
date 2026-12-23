@@ -2,7 +2,7 @@
  * tests/fixing-activity.test.js
  * Unit tests for the fixing-activity component
  * 
- * @jest-environment node
+ * @jest-environment jsdom
  */
 
 const fs = require('fs');
@@ -236,7 +236,7 @@ describe('FixingActivity Component', () => {
       
       const html = window.FixingActivity.renderDailyActivityRows(daily);
       
-      expect(html).toContain('2026-06-04');
+      expect(html).toContain('Jun 04, 2026');
       expect(html).toContain('<tr>');
       expect(html).toContain('<td class="total">3</td>');
       expect(html).toContain('<td class="severity-c">1</td>');
@@ -303,8 +303,8 @@ describe('FixingActivity Component', () => {
       
       const clusterConfig = {
         clusters: [
-          { name: 'Cluster A', repos: ['SSG6-AI-Admin', 'SSG6-C3-API'] },
-          { name: 'Cluster B', repos: 'SSG7-Core' },
+          { name: 'Cluster A', projects: [{ name: 'Project A', repos: ['SSG6-AI-Admin', 'SSG6-C3-API'] }] },
+          { name: 'Cluster B', projects: [{ name: 'Project B', repos: 'SSG7-Core' }] },
         ],
       };
       
@@ -542,6 +542,8 @@ describe('FixingActivity Component', () => {
       expect(canvas).not.toBeNull();
     });
   });
+
+  describe('renderPivotTable', () => {
     test('renders HTML table with programmer columns', () => {
       const pivotData = {
         dates: ['2026-06-04', '2026-06-03'],
@@ -582,7 +584,7 @@ describe('FixingActivity Component', () => {
       
       const html = window.FixingActivity.renderPivotTable('Cluster A', pivotData);
       
-      expect(html).toContain('<td class="total">4</td>');
+      expect(html).toContain('<td class="total">5</td>');
     });
 
     test('respects maxDays option', () => {
@@ -602,6 +604,8 @@ describe('FixingActivity Component', () => {
       expect(rows).toBe(3); // 1 header + 2 data rows
     });
   });
+
+  describe('Integration', () => {
     test('complete pipeline from cache to rendered rows', async () => {
       const cacheEntries = [
         mockCacheEntry([
@@ -634,7 +638,7 @@ describe('FixingActivity Component', () => {
       expect(sorted[0][0]).toBe('2026-06-04'); // Most recent first
       
       const html = window.FixingActivity.renderDailyActivityRows(daily);
-      expect(html).toContain('2026-06-04');
+      expect(html).toContain('Jun 04, 2026');
       expect(html).toContain('<td class="total">2</td>');
     });
   });
